@@ -1,0 +1,38 @@
+appId: app.pagecut.desktop
+productName: PageCut
+copyright: Copyright © 2026 PageCut
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+asar: true
+asarUnpack:
+  - "**/pdfWorker.js"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: resources/icon.ico
+  artifactName: ${productName}-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: PageCut
+  uninstallDisplayName: PageCut
+  deleteAppDataOnUninstall: false
+  license: LICENSE
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+extraMetadata:
+  main: out/main/index.js
