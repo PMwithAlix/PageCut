@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="راهنمای تعاملی ساخت ارائه دانشگاهی با هوش مصنوعی؛ از آماده‌سازی PDF با PageCut تا طراحی اسلاید و تمرین ارائه.">
+  <meta name="theme-color" content="#101b2d">
+  <title>از فایل درسی تا ارائه دانشگاهی | راهنمای PageCut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="صفحه آغاز">
+      <span class="brand-mark">P</span><span>PageCut <small>ACADEMIC PLAYBOOK</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="course-tag">راهنمای مهارت دانشگاهی</span>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">◐</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="فهرست آموزش">
+      <div class="side-label">مسیر یادگیری</div>
+      <div class="progress-card">
+        <div class="progress-head"><span>پیشرفت دوره</span><strong id="progressText">۰ از ۹</strong></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <small>با علامت‌زدن هر درس، پیشرفتت ثبت می‌شود.</small>
+      </div>
+      <nav id="courseNav">
+        <a href="#home" class="nav-link active"><span>۰۱</span> شروع دوره</a>
+        <a href="#prompt" class="nav-link"><span>۰۲</span> پرامپت چیست؟</a>
+        <a href="#prepare" class="nav-link"><span>۰۳</span> آماده‌سازی منبع با PageCut</a>
+        <a href="#brief" class="nav-link"><span>۰۴</span> مشخصات مأموریت ارائه</a>
+        <a href="#extract" class="nav-link"><span>۰۵</span> تحلیل و استخراج محتوا</a>
+        <a href="#plan" class="nav-link"><span>۰۶</span> برنامه‌ریزی اسلایدها</a>
+        <a href="#build" class="nav-link"><span>۰۷</span> ساخت اسلاید و طراحی</a>
+        <a href="#speak" class="nav-link"><span>۰۸</span> گفتار و پرسش‌وپاسخ</a>
+        <a href="#quality" class="nav-link"><span>۰۹</span> کنترل کیفیت و تمرین</a>
+        <a href="#toolkit" class="nav-link"><span>۱۰</span> جعبه‌ابزار پرامپت‌ها</a>
+        <a href="#sources" class="nav-link"><span>۱۱</span> منابع و حقوق اثر</a>
+      </nav>
+      <div class="sidebar-note"><strong>قاعده طلایی</strong><p>هوش مصنوعی دستیار توست؛ مسئول فهم مطلب، بررسی صحت و ارائه نهایی خودت هستی.</p></div>
+    </aside>
+
+    <main class="content">
+      <section id="home" class="hero section">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> راهنمای گام‌به‌گام برای دانشجویان</div>
+          <h1>از یک فایل درسی<br><em>تا یک ارائه دانشگاهی</em></h1>
+          <p class="hero-lead">یاد بگیر با کمک هوش مصنوعی، برای هر درس و هر موضوع، خودت یک ارائه علمی، منظم و قابل دفاع بسازی؛ حتی اگر تا امروز هیچ تجربه‌ای در پرامپت‌نویسی نداشته‌ای.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#prompt">شروع یادگیری <span>←</span></a>
+            <a class="btn btn-ghost" href="#workflow">مشاهده مسیر کار</a>
+          </div>
+          <div class="hero-meta"><span>● بدون نیاز به دانش برنامه‌نویسی</span><span>● قابل تکرار برای درس‌های مختلف</span></div>
+        </div>
+        <div class="hero-visual" aria-label="نمای گرافیکی تبدیل فایل به ارائه">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="doc-card"><div class="doc-icon">PDF</div><div class="doc-lines"><i></i><i></i><i></i><i></i></div><b>فایل درسی</b><small>کتاب، جزوه یا مقاله</small></div>
+          <div class="flow-arrow">←</div>
+          <div class="ai-card"><div class="ai-symbol">✳</div><b>AI</b><small>تحلیل و ساخت</small></div>
+          <div class="slide-stack"><div class="mini-slide slide-back"></div><div class="mini-slide slide-mid"></div><div class="mini-slide slide-front"><span>01</span><i></i><i></i><b>ارائه دانشگاهی</b></div></div>
+          <span class="floating-chip chip-pagecut">PageCut</span><span class="floating-chip chip-prompt">Prompt</span>
+        </div>
+        <div class="hero-bottom"><div><strong>۱</strong><span>منبع را آماده کن</span></div><div><strong>۲</strong><span>درخواست دقیق بنویس</span></div><div><strong>۳</strong><span>خروجی را ارزیابی کن</span></div><div><strong>۴</strong><span>با آمادگی ارائه بده</span></div></div>
+      </section>
+
+      <section id="workflow" class="section">
+        <div class="section-kicker">نقشه راه</div><h2>کل مسیر در یک نگاه</h2>
+        <p class="section-intro">برای ساخت یک ارائه خوب، مستقیم از فایل به اسلاید نمی‌پریم. هر مرحله یک خروجی مشخص دارد و ورودی مرحله بعدی را آماده می‌کند.</p>
+        <div class="workflow-grid">
+          <article class="workflow-item"><span>۰۱</span><b>فهم مأموریت</b><small>موضوع، استاد، درس، زمان و اعضا</small></article>
+          <article class="workflow-item"><span>۰۲</span><b>آماده‌سازی PDF</b><small>جداسازی فصل مرتبط با PageCut</small></article>
+          <article class="workflow-item"><span>۰۳</span><b>شناخت پرامپت</b><small>دادن دستور روشن و زمینه کافی</small></article>
+          <article class="workflow-item"><span>۰۴</span><b>تحلیل محتوا</b><small>استخراج مفاهیم و شواهد مستند</small></article>
+          <article class="workflow-item"><span>۰۵</span><b>نقشه اسلاید</b><small>ساختار، پیام و زمان هر اسلاید</small></article>
+          <article class="workflow-item"><span>۰۶</span><b>ساخت اسلاید</b><small>محتوا، تصویر و طراحی بصری</small></article>
+          <article class="workflow-item"><span>۰۷</span><b>آمادگی ارائه</b><small>گفتار، انتقال و پرسش‌وپاسخ</small></article>
+          <article class="workflow-item"><span>۰۸</span><b>کنترل نهایی</b><small>صحت، زمان‌بندی و تمرین</small></article>
+        </div>
+        <div class="callout"><strong>یادت باشد:</strong> خروجی هر مرحله را بررسی کن. اگر ایراد دارد، همان مرحله را اصلاح کن؛ ایراد را به مراحل بعدی منتقل نکن.</div>
+      </section>
+
+      <section id="prompt" class="section">
+        <div class="section-kicker">درس اول · مبانی</div><h2>پرامپت چیست؟</h2>
+        <p class="section-intro">پرامپت (Prompt) همان دستور یا درخواستی است که به ابزار هوش مصنوعی می‌دهی. هرچه درخواست روشن‌تر و زمینه‌ای که می‌دهی کامل‌تر باشد، احتمال دریافت پاسخ مفید بیشتر می‌شود.</p>
+        <div class="compare-grid">
+          <article class="compare-card weak"><div class="compare-label">درخواست مبهم</div><p>«از این فایل اسلاید درست کن.»</p><small>موضوع، مخاطب، محدوده، زمان، تعداد اسلاید و نوع خروجی مشخص نیست.</small></article>
+          <article class="compare-card strong"><div class="compare-label">درخواست دقیق</div><p>«از فصل پیوست‌شده درباره رفتار سازمانی، برای درس رفتار سازمانی و مخاطب دانشجوی MBA، یک ارائه ۱۵ اسلایدی برای ۲۰ دقیقه طراحی کن. ابتدا فقط طرح اسلایدها را با ارجاع به صفحات منبع ارائه بده و برای تأیید متوقف شو.»</p><small>زمینه، منبع، هدف، محدودیت و خروجی مورد انتظار روشن است.</small></article>
+        </div>
+        <h3>یک پرامپت خوب چه اجزایی دارد؟</h3>
+        <div class="prompt-parts">
+          <div><b>۱. نقش</b><p>از مدل می‌خواهی در چه جایگاهی فکر کند؟ مثلاً مدرس دانشگاه یا طراح آموزشی.</p></div>
+          <div><b>۲. زمینه</b><p>موضوع، درس، استاد، مخاطب و فایل مرجع چیست؟</p></div>
+          <div><b>۳. وظیفه</b><p>دقیقاً چه کاری باید انجام دهد؟ تحلیل، برنامه‌ریزی یا تولید؟</p></div>
+          <div><b>۴. محدودیت‌ها</b><p>چند اسلاید، چند دقیقه، چه منابعی و چه چیزهایی ممنوع است؟</p></div>
+          <div><b>۵. قالب خروجی</b><p>جدول، فهرست، متن اسلاید، فایل یا متن سخنرانی؟</p></div>
+          <div><b>۶. معیار توقف</b><p>کجا باید کار را متوقف کند و منتظر تأیید تو بماند؟</p></div>
+        </div>
+        <div class="practice-box">
+          <div><span class="practice-tag">تمرین کوتاه</span><h3>کدام درخواست بهتر است؟</h3><p>می‌خواهی از یک فصل کتاب، ارائه کلاسی بسازی.</p>
+          <div class="quiz-options" role="group" aria-label="انتخاب پاسخ">
+            <button class="quiz-option" data-correct="false">الف) این فصل را خلاصه کن و اسلاید بساز.</button>
+            <button class="quiz-option" data-correct="true">ب) فصل ۴ فایل پیوست را برای درس مدیریت، در ۱۲ اسلاید و ۱۵ دقیقه ارائه کن؛ ابتدا طرح را بده و متوقف شو.</button>
+          </div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p></div>
+        </div>
+        <label class="complete-label"><input type="checkbox" data-complete="prompt"> این درس را یاد گرفتم</label>
+      </section>
+
+      <section id="prepare" class="section">
+        <div class="section-kicker">درس دوم · آماده‌سازی منبع</div><h2>قبل از هوش مصنوعی، فایل را آماده کن</h2>
+        <p class="section-intro">لازم نیست کل کتاب را برای مدل بفرستی. فقط فصل یا صفحاتی را آماده کن که استاد برای ارائه تعیین کرده است. این کار تمرکز را بالا می‌برد و از ارسال محتوای غیرضروری جلوگیری می‌کند.</p>
+        <div class="tool-feature">
+          <div class="tool-logo">P<span>✂</span></div>
+          <div><div class="tool-overline">ابزار آماده‌سازی PDF</div><h3>PageCut</h3><p>کتاب PDF را روی رایانه باز کن، صفحات یا بازه‌های لازم را انتخاب کن و یک PDF مستقل بساز. سپس همان فایل محدود و مرتبط را به ابزار هوش مصنوعی بده.</p><a href="https://github.com/PMwithAlix/PageCut" target="_blank" rel="noopener">مخزن و اطلاعات PageCut ↗</a></div>
+        </div>
+        <div class="steps-list">
+          <div><span>۱</span><p><b>کتاب یا جزوه PDF را باز کن.</b><small>فایل اصلی روی رایانه خودت باقی می‌ماند.</small></p></div>
+          <div><span>۲</span><p><b>محدوده تکلیف را از روی دستور استاد پیدا کن.</b><small>شماره فصل، عنوان یا شماره صفحات را مشخص کن.</small></p></div>
+          <div><span>۳</span><p><b>در PageCut صفحات موردنیاز را انتخاب کن.</b><small>یک بازه، چند بازه یا صفحه‌های انتخاب‌شده را استخراج کن.</small></p></div>
+          <div><span>۴</span><p><b>فایل خروجی را بازبینی کن.</b><small>اولین و آخرین صفحه، ترتیب صفحات، نمودارها و جدول‌ها را کنترل کن.</small></p></div>
+          <div><span>۵</span><p><b>PDF جداشده را همراه مشخصات مأموریت به هوش مصنوعی بده.</b><small>از مدل بخواه فقط همین فایل را منبع اصلی تحلیل قرار دهد.</small></p></div>
+        </div>
+        <div class="warning"><b>دو شماره صفحه را اشتباه نگیر!</b><p>شماره صفحه داخل PDF ممکن است با شماره چاپ‌شده روی کتاب متفاوت باشد. در پرامپت از مدل بخواه هر دو را، اگر قابل تشخیص‌اند، جداگانه ثبت کند. اگر شماره چاپی مشخص نیست، حدس نزند.</p></div>
+        <div class="info"><b>محدودیت‌های واقعی PageCut:</b> این نسخه PDF اسکن‌شده را OCR نمی‌کند، PDF رمزگذاری‌شده را رمزگشایی نمی‌کند و فایل را خودکار به ChatGPT یا ابزار دیگری نمی‌فرستد. پس از استخراج، خودت فایل خروجی را در ابزار دلخواه بارگذاری می‌کنی.</div>
+        <div class="prompt-card"><div class="prompt-head"><span>پرامپت آماده · کنترل فایل منبع</span><button class="copy-btn" data-copy="preparePrompt">کپی متن</button></div><pre id="preparePrompt">فایل PDF پیوست‌شده، بخش انتخاب‌شده از منبع درسی ارائه من است.
+
+ابتدا فقط فایل را بررسی کن و هنوز خلاصه‌سازی یا تولید اسلاید را شروع نکن.
+
+۱. نام فایل و تعداد صفحات قابل‌خواندن را اعلام کن.
+۲. عنوان‌ها، فصل‌ها و بخش‌های قابل تشخیص را فهرست کن.
+۳. مشخص کن آیا متن، جدول، نمودار یا تصویر ناخوانا/ناقص وجود دارد.
+۴. شماره صفحات فایل PDF را از شماره چاپی کتاب جدا کن؛ اگر شماره چاپی قابل تشخیص نیست، بنویس «نامشخص».
+۵. اگر بخشی از فایل ناقص است یا ترتیب صفحات به‌هم‌ریخته به نظر می‌رسد، گزارش کن.
+۶. فقط اطلاعاتی را بیان کن که واقعاً در فایل دیده‌ای؛ چیزی را حدس نزن.
+
+در پایان، فهرست بخش‌های قابل استفاده و موارد نیازمند بررسی من را ارائه بده و منتظر تأیید بمان.</pre></div>
+        <label class="complete-label"><input type="checkbox" data-complete="prepare"> این درس را یاد گرفتم</label>
+      </section>
+
+      <section id="brief" class="section">
+        <div class="section-kicker">درس سوم · تعریف مأموریت</div><h2>قبل از تحلیل، مشخصات ارائه را بده</h2>
+        <p class="section-intro">اطلاعات استاد، درس و اعضای گروه را از ابتدا وارد کن. این مشخصات برای صفحه عنوان، لحن علمی، زمان‌بندی و تقسیم کار استفاده می‌شوند. اگر ارائه گروهی است، نام همه اعضا را دقیق و با املای تأییدشده وارد کن.</p>
+        <div class="brief-form">
+          <div class="form-heading"><div><span class="practice-tag">فرم نمونه‌ساز</span><h3>مشخصات ارائه خودت را وارد کن</h3></div><span class="form-icon">✎</span></div>
+          <div class="form-grid">
+            <label>نام درس<input id="courseName" placeholder="مثلاً رفتار سازمانی"></label>
+            <label>نام استاد<input id="profName" placeholder="مثلاً دکتر ..."></label>
+            <label>موضوع ارائه<input id="topicName" placeholder="عنوان دقیق موضوع"></label>
+            <label>شماره یا نام گروه<input id="teamName" placeholder="مثلاً تیم ۲ یا گروه الف"></label>
+            <label class="full">نام اعضای گروه<textarea id="memberNames" rows="2" placeholder="نام و نام خانوادگی اعضا را با ویرگول جدا کن"></textarea></label>
+            <label>مدت کل ارائه<input id="duration" placeholder="مثلاً ۲۰ دقیقه"></label>
+            <label>تعداد اسلاید<input id="slideCount" placeholder="مثلاً ۱۵ اسلاید"></label>
+            <label>محدوده منبع<input id="sourceRange" placeholder="مثلاً فصل ۳، صفحات ۴۰ تا ۶۵"></label>
+            <label>نوع خروجی<input id="outputType" placeholder="مثلاً PowerPoint یا HTML"></label>
+          </div>
+          <button class="btn btn-primary" id="generateBrief" type="button">ساخت مشخصات و کپی پرامپت</button>
+          <p class="form-status" id="briefStatus" aria-live="polite"></p>
+          <div class="generated-wrap" id="briefResult" hidden><div class="prompt-head"><span>متن آماده برای شروع گفت‌وگو</span><button class="copy-btn" data-copy="briefPrompt">کپی دوباره</button></div><pre id="briefPrompt"></pre></div>
+        </div>
+        <div class="info"><b>اگر ارائه انفرادی است:</b> در بخش گروه بنویس «ارائه انفرادی» و نام خودت را در اعضا وارد کن. اگر استاد یا تعداد اسلاید را مشخص نکرده، به‌جای حدس‌زدن، بنویس «تعیین نشده؛ پیشنهاد بده و دلیلش را توضیح بده».</div>
+        <label class="complete-label"><input type="checkbox" data-complete="brief"> این درس را یاد گرفتم</label>
+      </section>
+
+      <section id="extract" class="section">
+        <div class="section-kicker">درس چهارم · شناخت محتوا</div><h2>از فایل، محتوای قابل ارائه استخراج کن</h2>
+        <p class="section-intro">مدل باید ابتدا منبع را بفهمد، نه اینکه سریع متن اسلاید تولید کند. از او بخواه مفاهیم، نظریه‌ها، مثال‌ها و شواهد را همراه محل دقیقشان در فایل استخراج کند.</p>
+        <div class="output-cards">
+          <div><span>01</span><b>مفاهیم و تعاریف</b><small>اصطلاحات کلیدی و توضیح دقیق آن‌ها</small></div>
+          <div><span>02</span><b>نظریه‌ها و مدل‌ها</b><small>اجزا، روابط و تفاوت دیدگاه‌ها</small></div>
+          <div><span>03</span><b>شواهد و مثال‌ها</b><small>داده، نمونه، مطالعه موردی و نمودار</small></div>
+          <div><span>04</span><b>منابع و ارجاعات</b><small>نویسنده، سال، صفحه و منبع اصلی</small></div>
+        </div>
+        <div class="prompt-card"><div class="prompt-head"><span>پرامپت آماده · استخراج علمی</span><button class="copy-btn" data-copy="extractPrompt">کپی متن</button></div><pre id="extractPrompt">با توجه به مشخصات ارائه‌ای که در همین گفت‌وگو به تو داده‌ام، فایل PDF پیوست‌شده را به‌عنوان منبع اصلی بررسی کن.
+
+وظیفه فعلی فقط استخراج و سازمان‌دهی محتوای مرتبط با موضوع ارائه است؛ هنوز اسلاید نساز.
+
+این موارد را استخراج کن:
+۱. مفاهیم و تعاریف کلیدی.
+۲. نظریه‌ها، مدل‌ها، طبقه‌بندی‌ها و اجزای آن‌ها.
+۳. استدلال‌ها و روابط علت‌ومعلولی.
+۴. مثال‌ها، مطالعات موردی، جدول‌ها، نمودارها و داده‌ها.
+۵. نام پژوهشگران، آثار و ارجاعات ذکرشده در منبع.
+۶. نکات مهمی که برای فهم موضوع لازم‌اند.
+
+برای هر مورد، محل آن را با شماره صفحه PDF و در صورت امکان شماره چاپی کتاب ثبت کن.
+
+قواعد:
+- محتوای منبع را از برداشت یا تفسیر خودت جدا کن.
+- مطلبی را که در فایل وجود ندارد به نویسنده نسبت نده.
+- اگر برای تکمیل بحث به منبع بیرونی نیاز است، آن را جداگانه پیشنهاد بده و بدون اجازه من وارد محتوای اصلی نکن.
+- ارجاع، نام نویسنده، سال یا شماره صفحه را جعل نکن.
+- بخش‌های نامشخص یا متناقض را علامت بزن.
+- مطالب خارج از محدوده موضوع ارائه را حذف یا در بخش «مطالب تکمیلی» جدا کن.
+
+خروجی را در قالب جدول «مفهوم/ادعا | توضیح | شاهد یا مثال | صفحه PDF | صفحه چاپی | وضعیت اطمینان» بده.
+در پایان، شکاف‌های اطلاعاتی و مواردی را که باید خودم بررسی کنم فهرست کن و منتظر تأیید بمان.</pre></div>
+        <div class="callout"><b>اصل مهم در کار علمی:</b> اگر فایل منبع برای پاسخ به یک سؤال کافی نیست، مدل باید بگوید «در منبع موجود نیست»؛ نه اینکه پاسخ احتمالی را به‌عنوان واقعیت بسازد.</div>
+        <label class="complete-label"><input type="checkbox" data-complete="extract"> این درس را یاد گرفتم</label>
+      </section>
+
+      <section id="plan" class="section">
+        <div class="section-kicker">درس پنجم · الگوی دانشگاه تورنتو، مرحله اول</div><h2>اول نقشه اسلایدها را بساز؛ بعد متوقف شو</h2>
+        <p class="section-intro">در الگوی دانشگاه تورنتو، مرحله اول فقط برنامه‌ریزی Deck است. مدل باید تعداد و منطق اسلایدها، پیام هر اسلاید، نکات کلیدی، تصویر پیشنهادی، منبع و زمان را پیشنهاد کند و برای تأیید منتظر بماند.</p>
+        <div class="plan-preview">
+          <div class="plan-preview-head"><span>نمونه نقشه اسلاید</span><span>پیش از تولید فایل نهایی</span></div>
+          <div class="plan-row plan-head"><span>شماره</span><span>پیام اصلی اسلاید</span><span>زمان</span><span>منبع</span></div>
+          <div class="plan-row"><span>۰۱</span><b>مسئله اصلی موضوع چیست؟</b><span>۱ دقیقه</span><span>ص. ۲</span></div>
+          <div class="plan-row"><span>۰۲</span><b>چرا این موضوع اهمیت دارد؟</b><span>۲ دقیقه</span><span>ص. ۳–۴</span></div>
+          <div class="plan-row"><span>۰۳</span><b>مفهوم کلیدی چگونه تعریف می‌شود؟</b><span>۲ دقیقه</span><span>ص. ۵</span></div>
+          <div class="plan-row"><span>۰۴</span><b>مدل چه اجزایی دارد؟</b><span>۳ دقیقه</span><span>ص. ۶–۸</span></div>
+        </div>
+        <div class="prompt-card"><div class="prompt-head"><span>پرامپت آماده · مرحله ۱: برنامه‌ریزی</span><button class="copy-btn" data-copy="planPrompt">کپی متن</button></div><pre id="planPrompt">اکنون بر اساس مشخصات ارائه، فایل منبع و محتوای استخراج‌شده، فقط نقشه اسلایدها را طراحی کن.
+
+شرایط:
+- دقیقاً به تعداد اسلاید تعیین‌شده در مشخصات پایبند باش؛ اگر تعداد تعیین نشده، ابتدا پیشنهاد بده و دلیل بیاور.
+- زمان کل ارائه و زمان پرسش‌وپاسخ را رعایت کن.
+- عنوان هر اسلاید باید پیام یا نتیجه اصلی آن باشد، نه صرفاً یک عنوان موضوعی.
+- برای هر اسلاید ۳ تا ۵ نکته کوتاه و ضروری پیشنهاد بده.
+- برای هر اسلاید یک تصویر، نمودار، جدول یا چیدمان بصری مناسب پیشنهاد کن.
+- برای هر ادعا یا داده، صفحه منبع را مشخص کن.
+- زمان پیشنهادی هر اسلاید را بنویس و مجموع زمان‌ها را محاسبه و کنترل کن.
+- اسلایدهای آغاز، مسیر ارائه، جمع‌بندی و منابع را متناسب با موضوع در نظر بگیر.
+- مشخص کن کدام محتوا از منبع اصلی است و کدام مورد به پژوهش تکمیلی نیاز دارد.
+- از تکرار مطالب و پرکردن اسلایدها با متن طولانی پرهیز کن.
+
+خروجی:
+جدول شامل شماره اسلاید، پیام اصلی، نکات کلیدی، عنصر بصری پیشنهادی، منبع/صفحه و زمان.
+پس از جدول، منطق ترتیب اسلایدها و جمع زمان را توضیح بده.
+
+مهم: در این مرحله هیچ فایل اسلایدی تولید نکن، متن نهایی اسلایدها را ننویس و سراغ طراحی بصری نرو. فقط نقشه را ارائه بده و سپس متوقف شو تا من آن را تأیید یا اصلاح کنم.</pre></div>
+        <div class="warning"><b>تأیید را دور نزن!</b><p>اگر مدل بدون ارائه نقشه و تأیید تو شروع به ساخت اسلاید کرد، به او یادآوری کن که فعلاً فقط مرحله برنامه‌ریزی مجاز است.</p></div>
+        <label class="complete-label"><input type="checkbox" data-complete="plan"> این درس را یاد گرفتم</label>
+      </section>
+
+      <section id="build" class="section">
+        <div class="section-kicker">درس ششم · الگوی دانشگاه تورنتو، مرحله دوم</div><h2>بعد از تأیید، اسلایدها را بساز</h2>
+        <p class="section-intro">وقتی نقشه را خواندی و اصلاح کردی، صریحاً تأیید کن. سپس مدل باید فقط بر اساس نقشه تأییدشده و منابع بررسی‌شده، اسلایدها را بسازد.</p>
+        <div class="two-column">
+          <div class="mini-rule"><span>✓</span><b>قبل از ساخت</b><p>عنوان‌ها، ترتیب، تعداد، زمان و ارجاعات را بررسی و تأیید کن.</p></div>
+          <div class="mini-rule"><span>✦</span><b>هنگام ساخت</b><p>متن کم، پیام روشن، نمودار معنادار و منبع قابل ردیابی داشته باش.</p></div>
+        </div>
+        <div class="prompt-card"><div class="prompt-head"><span>پرامپت آماده · مرحله ۲: ساخت</span><button class="copy-btn" data-copy="buildPrompt">کپی متن</button></div><pre id="buildPrompt">نقشه اسلایدهای مرحله قبل را بررسی و تأیید کرده‌ام.
+
+اکنون فایل ارائه را فقط بر اساس همان نقشه تأییدشده و محتوای مستند تولید کن.
+
+مشخصات تولید:
+- تعداد و ترتیب اسلایدها را تغییر نده، مگر جایی که در اصلاحات زیر گفته‌ام.
+- هر اسلاید یک پیام اصلی داشته باشد.
+- متن روی اسلاید کوتاه، دقیق و قابل خواندن از فاصله کلاس باشد.
+- متن گفتاری را با متن روی اسلاید یکی نکن.
+- برای نمودارها از داده‌های واقعی منبع استفاده کن و منبع را زیر نمودار بنویس.
+- برای تصاویر، فقط تصویر مرتبط و دارای مجوز/منبع روشن استفاده کن؛ تصویر تزئینی بی‌ربط نساز.
+- در هر اسلاید، ارجاع کوتاه و قابل ردیابی درج کن.
+- اسلاید عنوان شامل نام درس، نام استاد، موضوع، شماره/نام گروه و نام اعضا باشد.
+- در اسلاید پایانی، منابع کامل را با اطلاعات کتابشناختی قابل بررسی بیاور.
+- اگر خروجی PPTX است، متن‌ها و نمودارها تا حد امکان قابل ویرایش باشند.
+- یادداشت سخنران را در بخش Notes هر اسلاید قرار بده، اگر ابزار خروجی این قابلیت را دارد.
+
+اصلاحات من نسبت به نقشه تأییدشده:
+[اینجا تغییرات را بنویس؛ اگر تغییری ندارم بنویس: بدون تغییر]
+
+قبل از تحویل، تعداد اسلایدها، ترتیب، ارجاعات و خوانایی را کنترل کن. هر موردی را که نتوانستی تأیید کنی، صریحاً اعلام کن.</pre></div>
+        <div class="info"><b>نکته ابزار:</b> ChatGPT، Gemini و ابزارهای ساخت اسلاید خروجی‌های یکسانی ندارند. اگر ابزار نمی‌تواند PPTX یا یادداشت سخنران بسازد، از او بخواه محتوای اسلاید و Notes را به‌صورت جداگانه و قابل انتقال ارائه کند.</div>
+        <label class="complete-label"><input type="checkbox" data-complete="build"> این درس را یاد گرفتم</label>
+      </section>
+
+      <section id="speak" class="section">
+        <div class="section-kicker">درس هفتم · الگوی دانشگاه تورنتو، مرحله سوم</div><h2>متن سخنرانی و پرسش‌های احتمالی</h2>
+        <p class="section-intro">اسلاید برای دیدن است و گفتار برای شنیدن. متن سخنرانی باید طبیعی باشد، مفهوم را توضیح دهد و اسلاید را کلمه‌به‌کلمه تکرار نکند.</p>
+        <div class="script-sample">
+          <div><span class="sample-label">متن روی اسلاید</span><b>مدل سه جزء اصلی دارد</b><small>جزء اول · جزء دوم · جزء سوم</small></div>
+          <div class="sample-divider">≠</div>
+          <div><span class="sample-label">آنچه ارائه‌دهنده می‌گوید</span><p>«برای فهم این مدل، بهتر است از جزء اول شروع کنیم. این جزء نشان می‌دهد... ارتباطش با جزء دوم در این است که... برای مثال در محیط سازمانی می‌توانیم...»</p></div>
+        </div>
+        <div class="prompt-card"><div class="prompt-head"><span>پرامپت آماده · مرحله ۳: گفتار و Q&A</span><button class="copy-btn" data-copy="speakPrompt">کپی متن</button></div><pre id="speakPrompt">با استفاده از نقشه تأییدشده، اسلایدهای نهایی و فقط منابع معتبر و بررسی‌شده، برای ارائه من آماده‌سازی شفاهی انجام بده.
+
+بخش اول: متن سخنرانی
+- متن را اسلایدبه‌اسلاید بنویس.
+- زبان گفتار طبیعی، روشن و مناسب ارائه دانشگاهی باشد.
+- متن اسلاید را عیناً تکرار نکن؛ مفهوم را توضیح بده.
+- برای هر بخش زمان پیشنهادی، جمله انتقال به اسلاید بعد و منبع ادعاها را مشخص کن.
+- مجموع زمان گفتار باید با زمان ارائه (بدون زمان پرسش‌وپاسخ) متناسب باشد.
+- اگر شواهد برای پر کردن زمان کافی نیست، متن را کش نده؛ کمبود را اعلام کن.
+
+بخش دوم: پرسش‌وپاسخ
+- ۵ تا ۱۰ سؤال محتمل و جدی استاد یا دانشجویان را پیشنهاد بده.
+- پاسخ‌ها را بر اساس منابع ارائه‌شده بنویس.
+- اگر منابع پاسخ سؤال را پشتیبانی نمی‌کنند، صریحاً بگو «منبع فعلی برای پاسخ کافی نیست».
+- سؤال‌های مفهومی، انتقادی و کاربردی را پوشش بده.
+
+بخش سوم: تقسیم ارائه گروهی
+اگر ارائه گروهی است، بر اساس تعداد اسلاید و زمان، تقسیم پیشنهادی منصفانه‌ای بین اعضای اعلام‌شده ارائه بده.
+نام جدید اضافه نکن و ترتیب/املای نام‌ها را بدون اجازه تغییر نده.
+در پایان، زمان کل، تعداد کلمات گفتار و بخش‌های نیازمند تمرین را اعلام کن.</pre></div>
+        <div class="callout"><b>ارائه را حفظ نکن؛ بفهم.</b> متن گفتار راهنمای تمرین است. هر عضو گروه باید بخش خودش را بفهمد و بتواند با زبان خودش توضیح بدهد.</div>
+        <label class="complete-label"><input type="checkbox" data-complete="speak"> این درس را یاد گرفتم</label>
+      </section>
+
+      <section id="quality" class="section">
+        <div class="section-kicker">درس هشتم · کنترل کیفیت</div><h2>قبل از ارائه، این موارد را کنترل کن</h2>
+        <p class="section-intro">هوش مصنوعی ممکن است اشتباه کند، منبع را نادرست بخواند یا ارجاع ساختگی بسازد. مسئولیت بررسی نهایی با دانشجو است.</p>
+        <div class="checklist" id="finalChecklist">
+          <label><input type="checkbox"> موضوع و محدوده دقیقاً مطابق خواسته استاد است.</label>
+          <label><input type="checkbox"> فایل PDF جداشده کامل و صفحات آن مرتب است.</label>
+          <label><input type="checkbox"> نام درس، استاد، گروه و همه اعضا درست نوشته شده است.</label>
+          <label><input type="checkbox"> تعداد اسلایدها و زمان ارائه با دستور استاد هماهنگ است.</label>
+          <label><input type="checkbox"> هر ادعا، عدد، نمودار و نقل‌قول منبع قابل ردیابی دارد.</label>
+          <label><input type="checkbox"> ارجاع‌ها با صفحه واقعی منبع تطبیق داده شده‌اند.</label>
+          <label><input type="checkbox"> هیچ منبع، نویسنده یا داده‌ای ساخته نشده است.</label>
+          <label><input type="checkbox"> متن اسلایدها کوتاه، خوانا و بدون غلط است.</label>
+          <label><input type="checkbox"> متن سخنرانی اسلاید را تکرار نمی‌کند.</label>
+          <label><input type="checkbox"> زمان هر بخش و تقسیم کار اعضا تمرین شده است.</label>
+          <label><input type="checkbox"> اعضای گروه می‌توانند به سؤال‌های اصلی پاسخ دهند.</label>
+        </div>
+        <div class="warning"><b>ارجاع ساختگی، خطای جدی علمی است.</b><p>وجود نام نویسنده و سال در خروجی مدل، به معنی واقعی بودن منبع نیست. عنوان، نویسنده، سال، ناشر/مجله، DOI یا URL و صفحه را در منبع اصلی بررسی کن.</p></div>
+        <label class="complete-label"><input type="checkbox" data-complete="quality"> این درس را یاد گرفتم</label>
+      </section>
+
+      <section id="toolkit" class="section">
+        <div class="section-kicker">ابزار استفاده مجدد</div><h2>الگوی ثابت برای هر درس</h2>
+        <p class="section-intro">این ترتیب را برای هر ارائه جدید تکرار کن. لازم نیست همه پرامپت‌ها را یک‌جا بفرستی؛ هر بار فقط پرامپت مرحله بعد را در همان گفت‌وگو اجرا کن.</p>
+        <div class="toolkit-list">
+          <div><span>۱</span><b>مشخصات ارائه</b><small>درس، استاد، موضوع، گروه، اعضا، زمان و تعداد اسلاید</small></div>
+          <div><span>۲</span><b>بررسی فایل</b><small>فایل جداشده با PageCut و کنترل کیفیت صفحات</small></div>
+          <div><span>۳</span><b>استخراج محتوا</b><small>مفاهیم، شواهد و ارجاعات دقیق</small></div>
+          <div><span>۴</span><b>برنامه‌ریزی اسلاید</b><small>نقشه اسلایدها؛ توقف برای تأیید</small></div>
+          <div><span>۵</span><b>ساخت اسلاید</b><small>فقط بعد از تأیید نقشه</small></div>
+          <div><span>۶</span><b>گفتار و تمرین</b><small>متن سخنرانی، تقسیم کار و پرسش‌وپاسخ</small></div>
+          <div><span>۷</span><b>بازبینی نهایی</b><small>صحت علمی، منابع، طراحی و زمان‌بندی</small></div>
+        </div>
+        <div class="prompt-card"><div class="prompt-head"><span>پرامپت شروع پروژه جدید</span><button class="copy-btn" data-copy="starterPrompt">کپی متن</button></div><pre id="starterPrompt">می‌خواهم برای یکی از درس‌های دانشگاه یک ارائه علمی آماده کنم. تو در این پروژه نقش راهنمای پژوهش و مربی ارائه دانشگاهی را داری.
+
+ابتدا مشخصات زیر را از من دریافت و در ادامه همین گفت‌وگو حفظ کن:
+- نام درس:
+- نام استاد:
+- موضوع دقیق ارائه:
+- شماره یا نام گروه:
+- نام کامل اعضای گروه:
+- مدت ارائه و زمان پرسش‌وپاسخ:
+- تعداد اسلاید:
+- فصل/صفحات موردنیاز:
+- نوع خروجی موردنظر:
+- دستورها و معیارهای خاص استاد:
+
+روش کار ما مرحله‌ای است:
+۱. بررسی PDF محدود و مرتبطی که با PageCut آماده کرده‌ام.
+۲. استخراج علمی محتوا همراه شماره صفحه و تفکیک واقعیت منبع از تحلیل.
+۳. طراحی نقشه اسلایدها و توقف برای تأیید من.
+۴. ساخت اسلایدها فقط پس از تأیید نقشه.
+۵. آماده‌سازی متن سخنرانی، تقسیم کار گروه و پرسش‌وپاسخ.
+۶. کنترل علمی، منابع، زمان و کیفیت نهایی.
+
+قواعد:
+- بدون تأیید من از مرحله‌ای به مرحله بعد نرو.
+- چیزی را درباره استاد، درس، اعضا، منبع یا تکلیف حدس نزن.
+- منبع و ارجاع ساختگی تولید نکن.
+- اگر اطلاعاتی ناقص است، فقط سؤال ضروری را بپرس.
+- پاسخ‌ها و خروجی‌ها را متناسب با سطح دانشجویان و زبان فارسی تنظیم کن.
+
+ابتدا فقط مشخصات ارائه را از من بگیر.</pre></div>
+        <button class="btn btn-primary btn-wide" id="copyAll" type="button">کپی فهرست مراحل و پرامپت شروع</button>
+        <p class="form-status" id="copyAllStatus" aria-live="polite"></p>
+      </section>
+
+      <section id="sources" class="section source-section">
+        <div class="section-kicker">شفافیت علمی و رعایت حقوق اثر</div><h2>این روش از کجا آمده است؟</h2>
+        <p class="section-intro">چارچوب سه‌مرحله‌ای برنامه‌ریزی، ساخت اسلاید و آماده‌سازی متن سخنرانی/پرسش‌ها با الهام از منبع زیر تنظیم شده است. محتوای فارسی، مثال‌ها، فرم مشخصات، آموزش PageCut، تمرین‌ها و پرامپت‌های این راهنما برای نیاز دانشجویان بازنویسی و توسعه داده شده‌اند.</p>
+        <div class="source-card">
+          <div class="source-institution">UNIVERSITY OF TORONTO · INFORMATION & INSTRUCTIONAL TECHNOLOGY SERVICES</div>
+          <h3>Prompt Library — Slide Deck</h3>
+          <p>University of Toronto, Scarborough. بخش‌های «Slide Deck, Step 1: Plan the Deck (then stop)»، «Step 2: Build the Slides» و «Step 3: Speaking Script and Audience Questions».</p>
+          <a href="https://www.utsc.utoronto.ca/iits/prompt-library" target="_blank" rel="noopener">مشاهده منبع اصلی دانشگاه تورنتو ↗</a>
+          <small>تاریخ دسترسی: ۳ دسامبر ۲۰۲۶</small>
+        </div>
+        <div class="rights-note"><b>یادداشت انتساب و حقوق اثر</b><p>این راهنما یک اثر آموزشی مستقل و اقتباسی است که از ساختار سه‌مرحله‌ای معرفی‌شده در کتابخانه پرامپت دانشگاه تورنتو الهام گرفته است. متن پرامپت‌ها و توضیحات این صفحه به فارسی و برای سناریوی دانشجویان بازنویسی شده‌اند؛ این صفحه نسخه رسمی دانشگاه تورنتو نیست و دانشگاه تورنتو آن را تأیید یا منتشر نکرده است. برای استفاده از متن اصلی، به صفحه منبع مراجعه کنید و شرایط استفاده/مجوز اعلام‌شده در همان منبع را رعایت کنید. ذکر منبع، جایگزین اجازه‌ای نیست که ممکن است برای بازنشر متن دارای حق نشر لازم باشد.</p></div>
+        <div class="source-card secondary"><b>منبع تکمیلی درباره مهارت ارائه</b><p>University of Toronto, Engineering Communication Program — Planning Your Talk.</p><a href="https://ecp.engineering.utoronto.ca/resources/online-handbook/oral-communication/planning-your-talk/" target="_blank" rel="noopener">مطالعه راهنمای برنامه‌ریزی ارائه ↗</a></div>
+        <div class="end-mark"><span class="brand-mark">P</span><p>این راهنما برای مستقل شدن تو در ساخت ارائه‌های بعدی طراحی شده است.</p></div>
+      </section>
+
+      <footer class="footer"><span>PageCut · راهنمای آموزشی دانشجویان</span><a href="#home">بازگشت به ابتدای صفحه ↑</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
